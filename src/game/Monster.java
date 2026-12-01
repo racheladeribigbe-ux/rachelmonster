@@ -40,10 +40,13 @@ public class Monster {
 
     public double damage() {
         if (special.equals("pfundstein")) {
-            game.getGUI().displayMessage("Where's your YONDER");
+            
+           
+            return damage + 20;
         }
         if (special.equals("big monster")) {
             game.getGUI().displayMessage("I'm a big monster!");
+            return damage * 2;
         }
         return Math.round(damage * 100.0) / 100.0;
     }

@@ -71,7 +71,7 @@ public class GameDemo {
         // Create monsters based on chosen difficulty
         monsters = new ArrayList<>();
         for (int i = 0; i < numMonsters; i++) {
-            monsters.add(new Monster());
+            monsters.add(new Monster(this));
         }
         gui.updateMonsters(monsters);
         

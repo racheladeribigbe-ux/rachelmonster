@@ -41,19 +41,31 @@ public class Game {
         gui = new MonsterBattleGUI("Rachel's Monster Battle");
         
 
-        maxHealth = 100;  // Change this if you want
+        maxHealth = 100;
         playerHealth = 75;
         gui.setPlayerMaxHealth(maxHealth);
         gui.updatePlayerHealth(playerHealth);
         
         inventory = new ArrayList<>();
         monsters = new ArrayList<>();
-        monsters.add(new Monster(this)); 
-        monsters.add(new Monster(this, "pfundstein"));
-        monsters.add(new Monster(this, "human"));   
-        gui.updateMonsters(monsters);
-        
-        // TODO: Create starting items (GameDemo's addBomb() shows the shape)
+        monsters.add(new Monster(this));
+
+        if((int) (Math.random() * 10) + 1 >5){ 
+            monsters.add(new Monster(this, "pfundstein"));
+            monsters.add(new Monster(this));
+            gui.updateMonsters(monsters);
+            gui.displayMessage("NORMAL MODE!!!");}
+
+        else{
+            monsters.add(new Monster(this, "human"));
+            monsters.add(new Monster(this, "pfundstein"));
+            monsters.add(new Monster(this));
+            monsters.add(new Monster(this));
+            monsters.add(new Monster(this));   
+            gui.updateMonsters(monsters);
+            gui.displayMessage("REALLY HARD MODE!!!");
+        }
+       
         inventory = new ArrayList<>();
         gui.updateInventory(inventory);
         
@@ -110,7 +122,7 @@ public class Game {
         }
     }
     
-    // TODO: How much damage, and to which monster?
+   
     private void attackMonster() {
         Monster target = getRandomLivingMonster();
 
@@ -127,7 +139,7 @@ public class Game {
     private void defend() {
         gui.displayMessage("Implement defend!");
         shield += SHIELD_UP;
-        // EXTRA CREDIT add shield to the gui
+        
         gui.displayMessage("SHIELD UP Current shield: " + shield);
     }
     
@@ -140,6 +152,11 @@ public class Game {
         } 
         gui.displayMessage("You healed for " + healNumber);
         gui.updatePlayerHealth(playerHealth);
+
+        if((Math.random() < 0.1)){
+           playerHealth = maxHealth;
+           gui.updatePlayerHealth(playerHealth);
+        } 
     }
     
 // ==================== ITEM CREATION HELPERS ====================
